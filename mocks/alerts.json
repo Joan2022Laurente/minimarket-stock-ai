@@ -1,0 +1,144 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "70000000-0000-0000-0000-000000000001",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "productId": "30000000-0000-0000-0000-000000000002",
+      "product": {
+        "id": "30000000-0000-0000-0000-000000000002",
+        "sku": "SKU-PAN-001",
+        "name": "Pan Francés del Día (Bolsa x 10)",
+        "unit": "pack",
+        "price": 3.00,
+        "stockQuantity": 2.0,
+        "minStockThreshold": 10.0
+      },
+      "alertType": "stockout_risk",
+      "estimatedStockoutDate": "2026-08-24",
+      "daysUntilStockout": 0,
+      "confidenceScore": 0.98,
+      "aiReasoning": "El producto 'Pan Francés del Día' registra una velocidad de venta de 8.5 bolsas/día en las mañanas y actualmente solo quedan 2 bolsas en exhibidor. El quiebre de stock ocurrirá en menos de 2 horas (antes de las 13:00 hrs).",
+      "recommendedAction": "Llamar de urgencia a Panificadora San José para solicitar entrega del segundo turno de la tarde (15 bolsas).",
+      "isResolved": false,
+      "resolvedAt": null,
+      "resolvedBy": null,
+      "resolver": null,
+      "generatedAt": "2026-08-24T10:00:00.000Z"
+    },
+    {
+      "id": "70000000-0000-0000-0000-000000000002",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "productId": "30000000-0000-0000-0000-000000000001",
+      "product": {
+        "id": "30000000-0000-0000-0000-000000000001",
+        "sku": "SKU-LEC-001",
+        "name": "Leche Evaporada Gloria Azul 400g",
+        "unit": "unit",
+        "price": 4.50,
+        "stockQuantity": 4.0,
+        "minStockThreshold": 15.0
+      },
+      "alertType": "stockout_risk",
+      "estimatedStockoutDate": "2026-08-25",
+      "daysUntilStockout": 1,
+      "confidenceScore": 0.94,
+      "aiReasoning": "Quedan solo 4 latas de Leche Gloria Azul frente a una demanda diaria promedio de 6 latas. El stock caerá a 0 mañana por la tarde si no se ingresa mercadería.",
+      "recommendedAction": "Emitir pedido a Distribuidora Gloria S.A. por 2 planchas (48 latas) para entrega del día martes.",
+      "isResolved": false,
+      "resolvedAt": null,
+      "resolvedBy": null,
+      "resolver": null,
+      "generatedAt": "2026-08-24T08:30:00.000Z"
+    },
+    {
+      "id": "70000000-0000-0000-0000-000000000003",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "productId": "30000000-0000-0000-0000-000000000011",
+      "product": {
+        "id": "30000000-0000-0000-0000-000000000011",
+        "sku": "SKU-MAN-001",
+        "name": "Mantequilla Laive con Sal 200g",
+        "unit": "unit",
+        "price": 7.50,
+        "stockQuantity": 3.0,
+        "minStockThreshold": 5.0
+      },
+      "alertType": "stockout_risk",
+      "estimatedStockoutDate": "2026-08-26",
+      "daysUntilStockout": 2,
+      "confidenceScore": 0.89,
+      "aiReasoning": "Stock actual (3 unidades) por debajo del umbral mínimo de 5 unidades. Rotación estimada en 1.5 unidades/día.",
+      "recommendedAction": "Incluir 12 unidades en el próximo pedido regular de lácteos.",
+      "isResolved": false,
+      "resolvedAt": null,
+      "resolvedBy": null,
+      "resolver": null,
+      "generatedAt": "2026-08-24T08:30:00.000Z"
+    },
+    {
+      "id": "70000000-0000-0000-0000-000000000004",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "productId": "30000000-0000-0000-0000-000000000012",
+      "product": {
+        "id": "30000000-0000-0000-0000-000000000012",
+        "sku": "SKU-QUE-001",
+        "name": "Queso Fresco Pasteurizado 500g",
+        "unit": "unit",
+        "price": 14.00,
+        "stockQuantity": 5.0,
+        "minStockThreshold": 4.0
+      },
+      "alertType": "expiry_risk",
+      "estimatedStockoutDate": null,
+      "daysUntilStockout": null,
+      "confidenceScore": 0.91,
+      "aiReasoning": "El lote de 5 unidades de Queso Fresco vence en 6 días (30 de agosto) y la rotación actual es de solo 0.5 unidades/día. Se estima una merma de al menos 2 unidades si no se estimula la venta.",
+      "recommendedAction": "Aplicar promoción combo 'Queso + Pan Francés' o rebajar precio a S/ 11.90 temporalmente para acelerar salida.",
+      "isResolved": false,
+      "resolvedAt": null,
+      "resolvedBy": null,
+      "resolver": null,
+      "generatedAt": "2026-08-24T08:30:00.000Z"
+    },
+    {
+      "id": "70000000-0000-0000-0000-000000000005",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "productId": "30000000-0000-0000-0000-000000000020",
+      "product": {
+        "id": "30000000-0000-0000-0000-000000000020",
+        "sku": "SKU-CHO-001",
+        "name": "Chocolate Sublime Clásico 30g",
+        "unit": "unit",
+        "price": 2.50,
+        "stockQuantity": 60.0,
+        "minStockThreshold": 15.0
+      },
+      "alertType": "overstock",
+      "estimatedStockoutDate": null,
+      "daysUntilStockout": null,
+      "confidenceScore": 0.85,
+      "aiReasoning": "Se registran 60 unidades en stock con una venta promedio de solo 1.1 unidades/día. Representa inventario inmovilizado para más de 54 días (S/ 108 en capital de costo parado).",
+      "recommendedAction": "No solicitar nuevas cajas de golosinas hasta que el stock descienda a 20 unidades.",
+      "isResolved": true,
+      "resolvedAt": "2026-08-24T09:00:00.000Z",
+      "resolvedBy": "00000000-0000-0000-0000-000000000001",
+      "resolver": {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "fullName": "Don Ramón (Dueño/Admin)",
+        "role": "owner"
+      },
+      "generatedAt": "2026-08-23T12:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "timestamp": "2026-08-24T12:00:00.000Z",
+    "pagination": {
+      "total": 5,
+      "page": 1,
+      "limit": 20,
+      "totalPages": 1,
+      "hasMore": false
+    }
+  }
+}

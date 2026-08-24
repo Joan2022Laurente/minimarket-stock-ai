@@ -1,0 +1,90 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "60000000-0000-0000-0000-000000000001",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "productId": "30000000-0000-0000-0000-000000000001",
+      "product": { "id": "30000000-0000-0000-0000-000000000001", "sku": "SKU-LEC-001", "name": "Leche Evaporada Gloria Azul 400g", "unit": "unit" },
+      "movementType": "sale",
+      "quantityChange": -2.0,
+      "stockBefore": 6.0,
+      "stockAfter": 4.0,
+      "referenceId": "40000000-0000-0000-0000-000000000001",
+      "performedBy": "00000000-0000-0000-0000-000000000002",
+      "performer": { "id": "00000000-0000-0000-0000-000000000002", "fullName": "Carlos Mendoza (Cajero Turno Mañana)", "role": "cashier" },
+      "notes": "Descuento automático por venta #40000000-0000-0000-0000-000000000001",
+      "createdAt": "2026-08-24T07:45:00.000Z"
+    },
+    {
+      "id": "60000000-0000-0000-0000-000000000002",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "productId": "30000000-0000-0000-0000-000000000002",
+      "product": { "id": "30000000-0000-0000-0000-000000000002", "sku": "SKU-PAN-001", "name": "Pan Francés del Día (Bolsa x 10)", "unit": "pack" },
+      "movementType": "sale",
+      "quantityChange": -1.0,
+      "stockBefore": 3.0,
+      "stockAfter": 2.0,
+      "referenceId": "40000000-0000-0000-0000-000000000001",
+      "performedBy": "00000000-0000-0000-0000-000000000002",
+      "performer": { "id": "00000000-0000-0000-0000-000000000002", "fullName": "Carlos Mendoza (Cajero Turno Mañana)", "role": "cashier" },
+      "notes": "Descuento automático por venta #40000000-0000-0000-0000-000000000001",
+      "createdAt": "2026-08-24T07:45:00.000Z"
+    },
+    {
+      "id": "60000000-0000-0000-0000-000000000003",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "productId": "30000000-0000-0000-0000-000000000005",
+      "product": { "id": "30000000-0000-0000-0000-000000000005", "sku": "SKU-ARR-001", "name": "Arroz Extra Costeño 1kg", "unit": "kg" },
+      "movementType": "restock",
+      "quantityChange": 25.0,
+      "stockBefore": 20.0,
+      "stockAfter": 45.0,
+      "referenceId": null,
+      "performedBy": "00000000-0000-0000-0000-000000000001",
+      "performer": { "id": "00000000-0000-0000-0000-000000000001", "fullName": "Don Ramón (Dueño/Admin)", "role": "owner" },
+      "notes": "Reabastecimiento según factura F001-4589 de Alicorp",
+      "createdAt": "2026-08-23T16:30:00.000Z"
+    },
+    {
+      "id": "60000000-0000-0000-0000-000000000004",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "productId": "30000000-0000-0000-0000-000000000004",
+      "product": { "id": "30000000-0000-0000-0000-000000000004", "sku": "SKU-YOG-001", "name": "Yogur Fresa Gloria 1L", "unit": "liter" },
+      "movementType": "expiry_waste",
+      "quantityChange": -1.0,
+      "stockBefore": 8.0,
+      "stockAfter": 7.0,
+      "referenceId": null,
+      "performedBy": "00000000-0000-0000-0000-000000000001",
+      "performer": { "id": "00000000-0000-0000-0000-000000000001", "fullName": "Don Ramón (Dueño/Admin)", "role": "owner" },
+      "notes": "[Ajuste] Botella de yogur con precinto roto durante acomodo",
+      "createdAt": "2026-08-23T18:00:00.000Z"
+    },
+    {
+      "id": "60000000-0000-0000-0000-000000000005",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "productId": "30000000-0000-0000-0000-000000000003",
+      "product": { "id": "30000000-0000-0000-0000-000000000003", "sku": "SKU-HUE-001", "name": "Huevos Pardos de Mesa x Kg", "unit": "kg" },
+      "movementType": "adjustment",
+      "quantityChange": -0.5,
+      "stockBefore": 19.0,
+      "stockAfter": 18.5,
+      "referenceId": null,
+      "performedBy": "00000000-0000-0000-0000-000000000001",
+      "performer": { "id": "00000000-0000-0000-0000-000000000001", "fullName": "Don Ramón (Dueño/Admin)", "role": "owner" },
+      "notes": "[Ajuste] Cuadre físico semanal de pesaje de huevos por merma de rotura",
+      "createdAt": "2026-08-24T06:30:00.000Z"
+    }
+  ],
+  "meta": {
+    "timestamp": "2026-08-24T12:00:00.000Z",
+    "pagination": {
+      "total": 5,
+      "page": 1,
+      "limit": 20,
+      "totalPages": 1,
+      "hasMore": false
+    }
+  }
+}

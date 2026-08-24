@@ -1,0 +1,598 @@
+openapi: 3.0.3
+info:
+  title: API de Gestión de Inventario y Predicción - El Buen Vecino
+  version: 1.0.0
+  description: |
+    Contrato oficial de API REST para el sistema de gestión de inventario, ventas transaccionales
+    y predicción de quiebres de stock asistido por IA para el minimarket "El Buen Vecino".
+    Diseñado para operar con Supabase (PostgreSQL + RLS) y Next.js App Router en modo desacoplado.
+servers:
+  - url: http://localhost:3000/api
+    description: Servidor de Desarrollo Local
+  - url: https://api.elbuenvecino.local/api
+    description: Servidor de Producción / Staging (Oracle Cloud VM)
+
+tags:
+  - name: Auth
+    description: Autenticación y gestión de sesión
+  - name: Products
+    description: Catálogo de productos y umbrales de stock
+  - name: Categories
+    description: Categorización de productos
+  - name: Suppliers
+    description: Proveedores comerciales
+  - name: Sales
+    description: Registro transaccional de ventas e historial
+  - name: Inventory
+    description: Auditoría de movimientos, reabastecimiento y ajustes
+  - name: Predictions
+    description: Predicciones de stockout, merma y sobrestock vía OpenRouter AI
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Token de autenticación de Supabase (JWT)
+
+  schemas:
+    UUID:
+      type: string
+      format: uuid
+      example: "30000000-0000-0000-0000-000000000001"
+
+    UserRole:
+      type: string
+      enum: [owner, cashier]
+      example: owner
+
+    ProductUnit:
+      type: string
+      enum: [unit, kg, liter, pack, dozen]
+      example: unit
+
+    PaymentMethod:
+      type: string
+      enum: [cash, card, transfer, other]
+      example: cash
+
+    MovementType:
+      type: string
+      enum: [sale, restock, adjustment, expiry_waste]
+      example: sale
+
+    AlertType:
+      type: string
+      enum: [stockout_risk, expiry_risk, overstock]
+      example: stockout_risk
+
+    PaginationMeta:
+      type: object
+      required: [total, page, limit, totalPages, hasMore]
+      properties:
+        total: { type: integer, example: 25 }
+        page: { type: integer, example: 1 }
+        limit: { type: integer, example: 20 }
+        totalPages: { type: integer, example: 2 }
+        hasMore: { type: boolean, example: true }
+
+    ApiError:
+      type: object
+      required: [success, error]
+      properties:
+        success: { type: boolean, example: false }
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string, example: "INSUFFICIENT_STOCK" }
+            message: { type: string, example: "Stock insuficiente para producto SKU-LEC-001" }
+            details: { type: object, nullable: true }
+            requestId: { type: string, example: "req-12345" }
+            timestamp: { type: string, format: date-time, example: "2026-08-24T12:00:00Z" }
+
+    UserProfile:
+      type: object
+      required: [id, storeId, email, fullName, role, isActive, createdAt, updatedAt]
+      properties:
+        id: { $ref: "#/components/schemas/UUID" }
+        storeId: { $ref: "#/components/schemas/UUID" }
+        email: { type: string, format: email, example: "dueno@elbuenvecino.pe" }
+        fullName: { type: string, example: "Don Ramón" }
+        role: { $ref: "#/components/schemas/UserRole" }
+        isActive: { type: boolean, example: true }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    Product:
+      type: object
+      required: [id, storeId, sku, name, unit, price, stockQuantity, minStockThreshold, isPerishable, isActive, createdAt, updatedAt]
+      properties:
+        id: { $ref: "#/components/schemas/UUID" }
+        storeId: { $ref: "#/components/schemas/UUID" }
+        sku: { type: string, example: "SKU-LEC-001" }
+        name: { type: string, example: "Leche Evaporada Gloria Azul 400g" }
+        description: { type: string, nullable: true, example: "Lata clásica de leche" }
+        categoryId: { $ref: "#/components/schemas/UUID", nullable: true }
+        category: { type: object, nullable: true }
+        supplierId: { $ref: "#/components/schemas/UUID", nullable: true }
+        supplier: { type: object, nullable: true }
+        unit: { $ref: "#/components/schemas/ProductUnit" }
+        price: { type: number, format: float, example: 4.50 }
+        costPrice: { type: number, format: float, nullable: true, description: "Solo visible para rol owner", example: 3.60 }
+        stockQuantity: { type: number, format: float, example: 4.0 }
+        minStockThreshold: { type: number, format: float, example: 15.0 }
+        isPerishable: { type: boolean, example: true }
+        expiryDate: { type: string, format: date, nullable: true, example: "2026-11-30" }
+        isActive: { type: boolean, example: true }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    Category:
+      type: object
+      required: [id, storeId, name, createdAt, updatedAt]
+      properties:
+        id: { $ref: "#/components/schemas/UUID" }
+        storeId: { $ref: "#/components/schemas/UUID" }
+        name: { type: string, example: "Lácteos y Huevos" }
+        description: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    Supplier:
+      type: object
+      required: [id, storeId, name, isActive, createdAt, updatedAt]
+      properties:
+        id: { $ref: "#/components/schemas/UUID" }
+        storeId: { $ref: "#/components/schemas/UUID" }
+        name: { type: string, example: "Distribuidora Gloria S.A." }
+        contactName: { type: string, nullable: true, example: "Carlos Mendoza" }
+        phone: { type: string, nullable: true, example: "+51 912345678" }
+        email: { type: string, format: email, nullable: true }
+        address: { type: string, nullable: true }
+        isActive: { type: boolean, example: true }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    SaleItem:
+      type: object
+      required: [id, saleId, productId, quantity, unitPrice, subtotal]
+      properties:
+        id: { $ref: "#/components/schemas/UUID" }
+        saleId: { $ref: "#/components/schemas/UUID" }
+        productId: { $ref: "#/components/schemas/UUID" }
+        product: { type: object, nullable: true }
+        quantity: { type: number, example: 2.0 }
+        unitPrice: { type: number, example: 4.50 }
+        subtotal: { type: number, example: 9.00 }
+
+    Sale:
+      type: object
+      required: [id, storeId, cashierId, totalAmount, paymentMethod, items, createdAt]
+      properties:
+        id: { $ref: "#/components/schemas/UUID" }
+        storeId: { $ref: "#/components/schemas/UUID" }
+        cashierId: { $ref: "#/components/schemas/UUID" }
+        cashier: { type: object, nullable: true }
+        totalAmount: { type: number, example: 16.00 }
+        paymentMethod: { $ref: "#/components/schemas/PaymentMethod" }
+        notes: { type: string, nullable: true }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/SaleItem" }
+        createdAt: { type: string, format: date-time }
+
+    InventoryMovement:
+      type: object
+      required: [id, storeId, productId, movementType, quantityChange, stockBefore, stockAfter, performedBy, createdAt]
+      properties:
+        id: { $ref: "#/components/schemas/UUID" }
+        storeId: { $ref: "#/components/schemas/UUID" }
+        productId: { $ref: "#/components/schemas/UUID" }
+        product: { type: object, nullable: true }
+        movementType: { $ref: "#/components/schemas/MovementType" }
+        quantityChange: { type: number, example: -2.0 }
+        stockBefore: { type: number, example: 6.0 }
+        stockAfter: { type: number, example: 4.0 }
+        referenceId: { $ref: "#/components/schemas/UUID", nullable: true }
+        performedBy: { $ref: "#/components/schemas/UUID" }
+        performer: { type: object, nullable: true }
+        notes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+
+    PredictionAlert:
+      type: object
+      required: [id, storeId, productId, alertType, confidenceScore, aiReasoning, isResolved, generatedAt]
+      properties:
+        id: { $ref: "#/components/schemas/UUID" }
+        storeId: { $ref: "#/components/schemas/UUID" }
+        productId: { $ref: "#/components/schemas/UUID" }
+        product: { type: object, nullable: true }
+        alertType: { $ref: "#/components/schemas/AlertType" }
+        estimatedStockoutDate: { type: string, format: date, nullable: true, example: "2026-08-25" }
+        daysUntilStockout: { type: integer, nullable: true, example: 1 }
+        confidenceScore: { type: number, example: 0.94 }
+        aiReasoning: { type: string, example: "Quedan solo 4 latas frente a demanda de 6/día..." }
+        recommendedAction: { type: string, nullable: true, example: "Pedir 48 latas al proveedor..." }
+        isResolved: { type: boolean, example: false }
+        resolvedAt: { type: string, format: date-time, nullable: true }
+        resolvedBy: { $ref: "#/components/schemas/UUID", nullable: true }
+        generatedAt: { type: string, format: date-time }
+
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Iniciar sesión de usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email, example: "dueno@elbuenvecino.pe" }
+                password: { type: string, example: "secreto123" }
+      responses:
+        200:
+          description: Sesión iniciada exitosamente
+        401:
+          description: Credenciales inválidas
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ApiError" }
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      security: [{ BearerAuth: [] }]
+      summary: Cerrar sesión
+      responses:
+        200:
+          description: Sesión cerrada
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      security: [{ BearerAuth: [] }]
+      summary: Obtener perfil del usuario autenticado
+      responses:
+        200:
+          description: Perfil de usuario
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { $ref: "#/components/schemas/UserProfile" }
+
+  /products:
+    get:
+      tags: [Products]
+      security: [{ BearerAuth: [] }]
+      summary: Listar productos con filtros y paginación
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: limit
+          schema: { type: integer, default: 20 }
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: categoryId
+          schema: { $ref: "#/components/schemas/UUID" }
+        - in: query
+          name: supplierId
+          schema: { $ref: "#/components/schemas/UUID" }
+        - in: query
+          name: isPerishable
+          schema: { type: boolean }
+        - in: query
+          name: belowThreshold
+          schema: { type: boolean }
+      responses:
+        200:
+          description: Lista paginada de productos
+    post:
+      tags: [Products]
+      security: [{ BearerAuth: [] }]
+      summary: Crear nuevo producto (Solo Owner)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, name, price]
+              properties:
+                sku: { type: string, example: "SKU-NUEVO-001" }
+                name: { type: string, example: "Galleta Soda San Jorge" }
+                description: { type: string }
+                categoryId: { $ref: "#/components/schemas/UUID" }
+                supplierId: { $ref: "#/components/schemas/UUID" }
+                unit: { $ref: "#/components/schemas/ProductUnit", default: unit }
+                price: { type: number, example: 1.20 }
+                costPrice: { type: number, example: 0.80 }
+                initialStock: { type: number, default: 0 }
+                minStockThreshold: { type: number, default: 5 }
+                isPerishable: { type: boolean, default: false }
+                expiryDate: { type: string, format: date }
+      responses:
+        201:
+          description: Producto creado
+        409:
+          description: SKU duplicado
+
+  /products/low-stock:
+    get:
+      tags: [Products]
+      security: [{ BearerAuth: [] }]
+      summary: Consulta rápida de productos por debajo del umbral de alerta
+      responses:
+        200:
+          description: Lista de productos con stock crítico (< 100ms)
+
+  /products/{id}:
+    get:
+      tags: [Products]
+      security: [{ BearerAuth: [] }]
+      summary: Detalle de producto por ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { $ref: "#/components/schemas/UUID" }
+      responses:
+        200:
+          description: Detalle del producto
+        404:
+          description: Producto no encontrado
+    patch:
+      tags: [Products]
+      security: [{ BearerAuth: [] }]
+      summary: Actualizar producto (Solo Owner)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { $ref: "#/components/schemas/UUID" }
+      responses:
+        200:
+          description: Producto actualizado
+    delete:
+      tags: [Products]
+      security: [{ BearerAuth: [] }]
+      summary: Desactivar producto (Soft Delete, Solo Owner)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { $ref: "#/components/schemas/UUID" }
+      responses:
+        200:
+          description: Producto desactivado
+
+  /categories:
+    get:
+      tags: [Categories]
+      security: [{ BearerAuth: [] }]
+      summary: Listar categorías
+      responses:
+        200:
+          description: Lista de categorías
+    post:
+      tags: [Categories]
+      security: [{ BearerAuth: [] }]
+      summary: Crear categoría (Solo Owner)
+      responses:
+        201:
+          description: Categoría creada
+
+  /suppliers:
+    get:
+      tags: [Suppliers]
+      security: [{ BearerAuth: [] }]
+      summary: Listar proveedores
+      responses:
+        200:
+          description: Lista de proveedores
+    post:
+      tags: [Suppliers]
+      security: [{ BearerAuth: [] }]
+      summary: Crear proveedor (Solo Owner)
+      responses:
+        201:
+          description: Proveedor creado
+
+  /sales:
+    get:
+      tags: [Sales]
+      security: [{ BearerAuth: [] }]
+      summary: Historial de ventas (Dueño ve todo, Cajero ve solo las suyas)
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: limit
+          schema: { type: integer }
+        - in: query
+          name: cashierId
+          schema: { $ref: "#/components/schemas/UUID" }
+        - in: query
+          name: paymentMethod
+          schema: { $ref: "#/components/schemas/PaymentMethod" }
+        - in: query
+          name: dateFrom
+          schema: { type: string, format: date-time }
+        - in: query
+          name: dateTo
+          schema: { type: string, format: date-time }
+      responses:
+        200:
+          description: Historial de ventas
+    post:
+      tags: [Sales]
+      security: [{ BearerAuth: [] }]
+      summary: Registrar venta transaccional con descuento atómico de stock
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                paymentMethod: { $ref: "#/components/schemas/PaymentMethod", default: cash }
+                notes: { type: string, example: "Cliente Don Carlos" }
+                items:
+                  type: array
+                  items:
+                    type: object
+                    required: [productId, quantity]
+                    properties:
+                      productId: { $ref: "#/components/schemas/UUID" }
+                      quantity: { type: number, example: 2.0 }
+      responses:
+        201:
+          description: Venta registrada con éxito y stock descontado
+        409:
+          description: Stock insuficiente o producto inactivo
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ApiError" }
+
+  /sales/{id}:
+    get:
+      tags: [Sales]
+      security: [{ BearerAuth: [] }]
+      summary: Detalle de venta con líneas de items
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { $ref: "#/components/schemas/UUID" }
+      responses:
+        200:
+          description: Detalle de la venta
+
+  /inventory/movements:
+    get:
+      tags: [Inventory]
+      security: [{ BearerAuth: [] }]
+      summary: Historial de auditoría de movimientos de stock (Solo Owner)
+      responses:
+        200:
+          description: Lista de movimientos
+
+  /inventory/restock:
+    post:
+      tags: [Inventory]
+      security: [{ BearerAuth: [] }]
+      summary: Registrar reabastecimiento manual / compras (Solo Owner)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, quantity]
+              properties:
+                productId: { $ref: "#/components/schemas/UUID" }
+                quantity: { type: number, example: 24.0 }
+                costPrice: { type: number, example: 3.50 }
+                expiryDate: { type: string, format: date }
+                supplierId: { $ref: "#/components/schemas/UUID" }
+                notes: { type: string, example: "Factura F001-9923" }
+      responses:
+        201:
+          description: Stock incrementado y movimiento registrado
+
+  /inventory/adjustment:
+    post:
+      tags: [Inventory]
+      security: [{ BearerAuth: [] }]
+      summary: Ajuste manual de stock por cuadre o merma (Solo Owner)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, movementType, newStockQuantity, reason]
+              properties:
+                productId: { $ref: "#/components/schemas/UUID" }
+                movementType:
+                  type: string
+                  enum: [adjustment, expiry_waste]
+                newStockQuantity: { type: number, example: 12.0 }
+                reason: { type: string, example: "Rotura de 2 latas durante acomodo en estante" }
+      responses:
+        201:
+          description: Ajuste aplicado y justificación registrada
+
+  /predictions/analyze:
+    post:
+      tags: [Predictions]
+      security: [{ BearerAuth: [] }]
+      summary: Disparar análisis predictivo de IA vía OpenRouter (Solo Owner)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                daysHistory: { type: integer, default: 30 }
+                categoryIds:
+                  type: array
+                  items: { $ref: "#/components/schemas/UUID" }
+                forceRefresh: { type: boolean, default: false }
+      responses:
+        200:
+          description: Análisis completado y alertas persistidas en base de datos
+
+  /predictions/alerts:
+    get:
+      tags: [Predictions]
+      security: [{ BearerAuth: [] }]
+      summary: Listar alertas predictivas generadas
+      parameters:
+        - in: query
+          name: isResolved
+          schema: { type: boolean }
+        - in: query
+          name: alertType
+          schema: { $ref: "#/components/schemas/AlertType" }
+        - in: query
+          name: productId
+          schema: { $ref: "#/components/schemas/UUID" }
+      responses:
+        200:
+          description: Lista de alertas de stockout, vencimiento y sobrestock
+
+  /predictions/alerts/{id}/resolve:
+    patch:
+      tags: [Predictions]
+      security: [{ BearerAuth: [] }]
+      summary: Marcar alerta predictiva como resuelta/atendida (Solo Owner)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { $ref: "#/components/schemas/UUID" }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                resolutionNotes: { type: string, example: "Pedido de 48 latas colocado a Gloria" }
+      responses:
+        200:
+          description: Alerta marcada como resuelta

@@ -1,0 +1,174 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "40000000-0000-0000-0000-000000000001",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "cashierId": "00000000-0000-0000-0000-000000000002",
+      "cashier": { "id": "00000000-0000-0000-0000-000000000002", "fullName": "Carlos Mendoza (Cajero Turno Mañana)", "role": "cashier" },
+      "totalAmount": 16.00,
+      "paymentMethod": "cash",
+      "notes": "Cliente vecino Don Pedro",
+      "items": [
+        {
+          "id": "50000000-0000-0000-0000-000000000001",
+          "saleId": "40000000-0000-0000-0000-000000000001",
+          "productId": "30000000-0000-0000-0000-000000000001",
+          "product": { "id": "30000000-0000-0000-0000-000000000001", "sku": "SKU-LEC-001", "name": "Leche Evaporada Gloria Azul 400g", "unit": "unit" },
+          "quantity": 2.0,
+          "unitPrice": 4.50,
+          "subtotal": 9.00
+        },
+        {
+          "id": "50000000-0000-0000-0000-000000000002",
+          "saleId": "40000000-0000-0000-0000-000000000001",
+          "productId": "30000000-0000-0000-0000-000000000002",
+          "product": { "id": "30000000-0000-0000-0000-000000000002", "sku": "SKU-PAN-001", "name": "Pan Francés del Día (Bolsa x 10)", "unit": "pack" },
+          "quantity": 1.0,
+          "unitPrice": 3.00,
+          "subtotal": 3.00
+        },
+        {
+          "id": "50000000-0000-0000-0000-000000000003",
+          "saleId": "40000000-0000-0000-0000-000000000001",
+          "productId": "30000000-0000-0000-0000-000000000007",
+          "product": { "id": "30000000-0000-0000-0000-000000000007", "sku": "SKU-AZU-001", "name": "Azúcar Rubia Cartavio 1kg", "unit": "kg" },
+          "quantity": 1.0,
+          "unitPrice": 4.20,
+          "subtotal": 4.20
+        }
+      ],
+      "createdAt": "2026-08-24T07:45:00.000Z"
+    },
+    {
+      "id": "40000000-0000-0000-0000-000000000002",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "cashierId": "00000000-0000-0000-0000-000000000002",
+      "cashier": { "id": "00000000-0000-0000-0000-000000000002", "fullName": "Carlos Mendoza (Cajero Turno Mañana)", "role": "cashier" },
+      "totalAmount": 27.40,
+      "paymentMethod": "transfer",
+      "notes": "Pago vía Yape",
+      "items": [
+        {
+          "id": "50000000-0000-0000-0000-000000000004",
+          "saleId": "40000000-0000-0000-0000-000000000002",
+          "productId": "30000000-0000-0000-0000-000000000006",
+          "product": { "id": "30000000-0000-0000-0000-000000000006", "sku": "SKU-ACE-001", "name": "Aceite Vegetal Primor Premium 900ml", "unit": "unit" },
+          "quantity": 2.0,
+          "unitPrice": 9.20,
+          "subtotal": 18.40
+        },
+        {
+          "id": "50000000-0000-0000-0000-000000000005",
+          "saleId": "40000000-0000-0000-0000-000000000002",
+          "productId": "30000000-0000-0000-0000-000000000005",
+          "product": { "id": "30000000-0000-0000-0000-000000000005", "sku": "SKU-ARR-001", "name": "Arroz Extra Costeño 1kg", "unit": "kg" },
+          "quantity": 1.0,
+          "unitPrice": 4.80,
+          "subtotal": 4.80
+        },
+        {
+          "id": "50000000-0000-0000-0000-000000000006",
+          "saleId": "40000000-0000-0000-0000-000000000002",
+          "productId": "30000000-0000-0000-0000-000000000007",
+          "product": { "id": "30000000-0000-0000-0000-000000000007", "sku": "SKU-AZU-001", "name": "Azúcar Rubia Cartavio 1kg", "unit": "kg" },
+          "quantity": 1.0,
+          "unitPrice": 4.20,
+          "subtotal": 4.20
+        }
+      ],
+      "createdAt": "2026-08-24T08:15:00.000Z"
+    },
+    {
+      "id": "40000000-0000-0000-0000-000000000003",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "cashierId": "00000000-0000-0000-0000-000000000003",
+      "cashier": { "id": "00000000-0000-0000-0000-000000000003", "fullName": "Lucía Paredes (Cajera Turno Tarde)", "role": "cashier" },
+      "totalAmount": 19.50,
+      "paymentMethod": "card",
+      "notes": "POS Visa",
+      "items": [
+        {
+          "id": "50000000-0000-0000-0000-000000000007",
+          "saleId": "40000000-0000-0000-0000-000000000003",
+          "productId": "30000000-0000-0000-0000-000000000009",
+          "product": { "id": "30000000-0000-0000-0000-000000000009", "sku": "SKU-GAS-001", "name": "Inca Kola No Retornable 1.5L", "unit": "unit" },
+          "quantity": 2.0,
+          "unitPrice": 6.50,
+          "subtotal": 13.00
+        },
+        {
+          "id": "50000000-0000-0000-0000-000000000008",
+          "saleId": "40000000-0000-0000-0000-000000000003",
+          "productId": "30000000-0000-0000-0000-000000000009",
+          "product": { "id": "30000000-0000-0000-0000-000000000018", "sku": "SKU-PAP-001", "name": "Papel Higiénico Suave Doble Hoja x 4", "unit": "pack" },
+          "quantity": 1.0,
+          "unitPrice": 6.50,
+          "subtotal": 6.50
+        }
+      ],
+      "createdAt": "2026-08-24T09:10:00.000Z"
+    },
+    {
+      "id": "40000000-0000-0000-0000-000000000004",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "cashierId": "00000000-0000-0000-0000-000000000002",
+      "cashier": { "id": "00000000-0000-0000-0000-000000000002", "fullName": "Carlos Mendoza (Cajero Turno Mañana)", "role": "cashier" },
+      "totalAmount": 25.50,
+      "paymentMethod": "cash",
+      "notes": null,
+      "items": [
+        {
+          "id": "50000000-0000-0000-0000-000000000009",
+          "saleId": "40000000-0000-0000-0000-000000000004",
+          "productId": "30000000-0000-0000-0000-000000000003",
+          "product": { "id": "30000000-0000-0000-0000-000000000003", "sku": "SKU-HUE-001", "name": "Huevos Pardos de Mesa x Kg", "unit": "kg" },
+          "quantity": 3.0,
+          "unitPrice": 8.50,
+          "subtotal": 25.50
+        }
+      ],
+      "createdAt": "2026-08-24T09:40:00.000Z"
+    },
+    {
+      "id": "40000000-0000-0000-0000-000000000005",
+      "storeId": "00000000-0000-0000-0000-000000000001",
+      "cashierId": "00000000-0000-0000-0000-000000000003",
+      "cashier": { "id": "00000000-0000-0000-0000-000000000003", "fullName": "Lucía Paredes (Cajera Turno Tarde)", "role": "cashier" },
+      "totalAmount": 14.80,
+      "paymentMethod": "transfer",
+      "notes": "Plin",
+      "items": [
+        {
+          "id": "50000000-0000-0000-0000-000000000010",
+          "saleId": "40000000-0000-0000-0000-000000000005",
+          "productId": "30000000-0000-0000-0000-000000000011",
+          "product": { "id": "30000000-0000-0000-0000-000000000011", "sku": "SKU-MAN-001", "name": "Mantequilla Laive con Sal 200g", "unit": "unit" },
+          "quantity": 1.0,
+          "unitPrice": 7.50,
+          "subtotal": 7.50
+        },
+        {
+          "id": "50000000-0000-0000-0000-000000000011",
+          "saleId": "40000000-0000-0000-0000-000000000005",
+          "productId": "30000000-0000-0000-0000-000000000013",
+          "product": { "id": "30000000-0000-0000-0000-000000000013", "sku": "SKU-PAN-002", "name": "Pan de Molde Blanco Bimbo 480g", "unit": "unit" },
+          "quantity": 1.0,
+          "unitPrice": 7.30,
+          "subtotal": 7.30
+        }
+      ],
+      "createdAt": "2026-08-24T10:20:00.000Z"
+    }
+  ],
+  "meta": {
+    "timestamp": "2026-08-24T12:00:00.000Z",
+    "pagination": {
+      "total": 5,
+      "page": 1,
+      "limit": 20,
+      "totalPages": 1,
+      "hasMore": false
+    }
+  }
+}
